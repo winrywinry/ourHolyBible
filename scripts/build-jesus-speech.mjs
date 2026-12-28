@@ -3,22 +3,22 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const biblePath = path.join(root, 'public/bible/krv.json')
-const outPath = path.join(root, 'public/bible/krv-jesus.json')
+const biblePath = path.join(root, 'public/bible/ko/krv.json')
+const outPath = path.join(root, 'public/bible/ko/krv-jesus.json')
 const review = process.argv.includes('--review')
 
 const GOSPELS = [
-  [40, 'kjv-matthew.json'],
-  [41, 'kjv-mark.json'],
-  [42, 'kjv-luke.json'],
-  [43, 'kjv-john.json'],
+  [40, 'matthew.json'],
+  [41, 'mark.json'],
+  [42, 'luke.json'],
+  [43, 'john.json'],
 ]
 
 const EXTRA_BOOKS = [
-  [44, 'kjv-acts.json'],
-  [46, 'kjv-1-corinthians.json'],
-  [47, 'kjv-2-corinthians.json'],
-  [66, 'kjv-revelation.json'],
+  [44, 'acts.json'],
+  [46, '1-corinthians.json'],
+  [47, '2-corinthians.json'],
+  [66, 'revelation.json'],
 ]
 
 const START_CUES = [
@@ -358,7 +358,7 @@ const reviewRows = []
 for (const [bookId, fileName] of [...GOSPELS, ...EXTRA_BOOKS]) {
   const extra = EXTRA_BOOKS.some(([id]) => id === bookId)
   const mapOptions = extra ? { startCues: EXTRA_START_CUES, closerRe: EXTRA_CLOSER_RE } : {}
-  const kjv = JSON.parse(await readFile(path.join(root, 'data/source', fileName), 'utf8'))
+  const kjv = JSON.parse(await readFile(path.join(root, 'data/en/kjv', fileName), 'utf8'))
   const book = bible.books.find((item) => item.id === bookId)
   annotations[bookId] = {}
 

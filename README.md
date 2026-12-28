@@ -44,7 +44,7 @@ npm start
 
 배포 주소는 `http://suyeon.site/ourHolyBible/`입니다. `https://winrywinry.github.io/ourHolyBible/`도 같은 곳으로 연결됩니다. `main`에 푸시되면 GitHub Actions가 정적 파일로 빌드해 올립니다. HTTPS 인증서는 아직 `suyeon.site`용이 아니라서, 지금은 HTTP로 엽니다.
 
-본문 출처와 대조 기록은 `data/NOTICE.md`에 있습니다.
+본문 출처와 대조 기록은 `data/NOTICE.md`에 있습니다. 원본 자료는 언어별로 `data/ko/`, `data/en/`에 두고, 앱이 읽는 `public/bible/ko/`는 `npm run dev`와 `npm run build` 때 만들어집니다.
 
 # Progress
 2026-12-28 작업 내용입니다. Wanted 목록은 요청 원문을 유지하고, 이후 바뀐 동작은 아래에 적습니다.

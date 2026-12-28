@@ -3,8 +3,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const sourcePath = path.join(root, 'data/source/ko_krv.json')
-const outDir = path.join(root, 'public/bible')
+const sourcePath = path.join(root, 'data/ko/krv.json')
+const outDir = path.join(root, 'public/bible/ko')
 const outPath = path.join(outDir, 'krv.json')
 
 const BOOKS = [

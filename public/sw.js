@@ -1,4 +1,4 @@
-const CACHE = 'ohb-next-v38'
+const CACHE = 'ohb-next-v39'
 const BASE = self.location.pathname.replace(/\/sw\.js$/, '')
 
 function withBase(path) {
@@ -13,9 +13,9 @@ const CORE = [
   '/',
   '/about/',
   '/search/',
-  '/bible/krv.json',
-  '/bible/krv-names.json',
-  '/bible/krv-jesus.json',
+  '/bible/ko/krv.json',
+  '/bible/ko/krv-names.json',
+  '/bible/ko/krv-jesus.json',
   '/manifest.webmanifest',
   '/icons/icon.svg',
   '/icons/icon-180.png',
@@ -89,7 +89,7 @@ async function warmBibleRoutes() {
   try {
     const cache = await caches.open(CACHE)
     const bibleResponse =
-      (await cache.match(withBase('/bible/krv.json'))) || (await cache.match(withBase('/bible/krv.json/')))
+      (await cache.match(withBase('/bible/ko/krv.json'))) || (await cache.match(withBase('/bible/ko/krv.json/')))
     if (!bibleResponse) return
     const bible = await bibleResponse.json()
     const urls = []

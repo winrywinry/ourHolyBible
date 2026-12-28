@@ -14,21 +14,21 @@ let jesusPromise = null
 
 function loadBible() {
   if (!biblePromise) {
-    biblePromise = fetch(withBasePath('/bible/krv.json')).then((response) => response.json())
+    biblePromise = fetch(withBasePath('/bible/ko/krv.json')).then((response) => response.json())
   }
   return biblePromise
 }
 
 function loadNames() {
   if (!namesPromise) {
-    namesPromise = fetch(withBasePath('/bible/krv-names.json')).then((response) => response.json())
+    namesPromise = fetch(withBasePath('/bible/ko/krv-names.json')).then((response) => response.json())
   }
   return namesPromise
 }
 
 function loadJesus() {
   if (!jesusPromise) {
-    jesusPromise = fetch(withBasePath('/bible/krv-jesus.json')).then((response) => response.json())
+    jesusPromise = fetch(withBasePath('/bible/ko/krv-jesus.json')).then((response) => response.json())
   }
   return jesusPromise
 }

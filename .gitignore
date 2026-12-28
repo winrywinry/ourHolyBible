@@ -1,6 +1,7 @@
 node_modules
 .next
 out
+public/bible
 dist
 .DS_Store
 *.log

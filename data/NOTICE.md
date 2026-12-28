@@ -6,11 +6,15 @@
 - 표시: 성경전서 개역한글판 © 대한성서공회 1961
 - 대한성서공회 안내: 개역한글판의 저작재산권 보호기간은 2011년 12월 31일에 끝났습니다. 성명표시권과 동일성유지권은 지켜야 합니다.
 
+## 저장 위치
+
+원본 자료는 `data/` 아래에 언어별로 둡니다. 한국어는 `data/ko/`, 영어는 `data/en/`입니다. 앱이 읽는 `public/bible/ko/`는 `npm run data`가 이 원본으로 만드는 결과물이라 저장소에는 넣지 않습니다.
+
 ## 디지털 원본
 
 - 데이터셋: [thiagobodruk/bible](https://github.com/thiagobodruk/bible) `json/ko_krv.json`
-- 원본 파일: `data/source/ko_krv.json`
-- 앱용 변환본: `public/bible/krv.json`
+- 원본 파일: `data/ko/krv.json`
+- 앱용 변환본: `public/bible/ko/krv.json`
 
 원본은 66권, 31,103절입니다. 본문 문구는 바꾸지 않고, 책 번호·약어·장절 구조만 앱에서 쓰기 쉽게 정리했습니다.
 
@@ -32,8 +36,8 @@
 
 - 인명: [bible-inmul](https://bible-inmul.vercel.app/data.json) (CC BY-SA 4.0, Theographic Bible Metadata와 개역개정 한글 이름)
 - 지명: [bible-jido](https://bible-jido.vercel.app/data.json) (CC BY-SA 4.0)
-- 원본 파일: `data/source/people-ko.json`, `data/source/places-ko.json`
-- 앱용 표시본: `public/bible/krv-names.json`
+- 원본 파일: `data/ko/people.json`, `data/ko/places.json`
+- 앱용 표시본: `public/bible/ko/krv-names.json`
 
 개역한글 표기에 맞춰 `예수님`은 `예수`, `성령님`은 `성령`으로 맞추고, 목록에 없는 `여호와`, `이스라엘`, `그리스도`, `아브람`, `사래`, `게바`, `베드로`를 보탰습니다.
 
@@ -42,8 +46,8 @@
 예수님이 하신 말씀은 붉은색으로 구분합니다. 본문 문구는 바꾸지 않고, 표시 위치만 따로 저장합니다. 사람 이름과 지명 글꼴은 말씀 안에서도 그대로 유지합니다.
 
 - 말씀 범위 대조: [nolanbaxter/kjv-bible](https://github.com/nolanbaxter/kjv-bible) KJV red-letter (CC0)
-- 원본 파일: `data/source/kjv-matthew.json`, `kjv-mark.json`, `kjv-luke.json`, `kjv-john.json`, `kjv-acts.json`, `kjv-1-corinthians.json`, `kjv-2-corinthians.json`, `kjv-revelation.json`
-- 앱용 표시본: `public/bible/krv-jesus.json`
+- 원본 파일: `data/en/kjv/` 안의 `matthew.json`, `mark.json`, `luke.json`, `john.json`, `acts.json`, `1-corinthians.json`, `2-corinthians.json`, `revelation.json`
+- 앱용 표시본: `public/bible/ko/krv-jesus.json`
 
 개역한글에는 따옴표가 없어, KJV에서 예수님 말씀으로 표시된 절을 기준으로 한글 본문의 `가라사대`, `이르시되` 같은 경계를 찾아 맞췄습니다. 요한복음 3:16-21은 이 대조 자료와 같이 예수님 말씀으로 표시합니다.
 

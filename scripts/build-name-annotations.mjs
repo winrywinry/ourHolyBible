@@ -3,10 +3,10 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const biblePath = path.join(root, 'public/bible/krv.json')
-const peoplePath = path.join(root, 'data/source/people-ko.json')
-const placesPath = path.join(root, 'data/source/places-ko.json')
-const outPath = path.join(root, 'public/bible/krv-names.json')
+const biblePath = path.join(root, 'public/bible/ko/krv.json')
+const peoplePath = path.join(root, 'data/ko/people.json')
+const placesPath = path.join(root, 'data/ko/places.json')
+const outPath = path.join(root, 'public/bible/ko/krv-names.json')
 
 const OSIS_TO_BOOK = {
   Gen: 1,
