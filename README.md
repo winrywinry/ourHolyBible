@@ -42,7 +42,7 @@ npm start
 
 브라우저에서 `http://localhost:3000`을 연 뒤, 홈 화면에 추가하거나 설치하면 오프라인에서도 읽을 수 있습니다.
 
-GitHub Pages 배포 주소는 `https://winrywinry.github.io/ourHolyBible/`입니다. `main`에 푸시되면 GitHub Actions가 정적 파일로 빌드해 올립니다.
+배포 주소는 `http://suyeon.site/ourHolyBible/`입니다. `https://winrywinry.github.io/ourHolyBible/`도 같은 곳으로 연결됩니다. `main`에 푸시되면 GitHub Actions가 정적 파일로 빌드해 올립니다. HTTPS 인증서는 아직 `suyeon.site`용이 아니라서, 지금은 HTTP로 엽니다.
 
 본문 출처와 대조 기록은 `data/NOTICE.md`에 있습니다.
 
@@ -63,9 +63,12 @@ GitHub Pages 배포 주소는 `https://winrywinry.github.io/ourHolyBible/`입니
 - 예수님 말씀은 `#6d1d16`으로 표시합니다. 사복음서, 사도행전, 고린도전서, 고린도후서, 요한계시록에 적용했습니다. 말씀 안의 이름과 지명 글꼴은 그대로 유지합니다.
 - 정보 창에 `이 앱은 Grok 4.7이 개발했습니다.`를 기록했습니다.
 - GitHub 저장소 `https://github.com/winrywinry/ourHolyBible.git`을 `origin`으로 연결했습니다.
-- GitHub Pages로 배포할 수 있게 정적 내보내기와 GitHub Actions를 추가했습니다.
+- GitHub Pages로 배포했습니다. `main`에 푸시되면 Actions가 정적 파일을 빌드해 올립니다.
+- 배포 주소는 `http://suyeon.site/ourHolyBible/`입니다. 계정 Pages의 커스텀 도메인 때문에 `github.io` 주소도 여기로 연결됩니다.
+- GitHub Actions 워크플로를 Node 24용 액션으로 올렸습니다.
 
 ## 남은 일
+- `suyeon.site` HTTPS 인증서 발급 후 Enforce HTTPS
 - 하나님 말씀 색 구분
 - 개역한글 요한계시록 1:8은 `주 하나님이 가라사대`로 되어 있어, 하나님 말씀 구분 때 다시 봅니다.
 - 요한계시록 16:15는 현재 대조 자료에 없어 표시하지 않습니다.
