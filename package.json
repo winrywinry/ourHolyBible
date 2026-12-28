@@ -1,0 +1,20 @@
+{
+  "name": "our-holy-bible",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "data": "node scripts/build-bible-data.mjs && node scripts/build-name-annotations.mjs && node scripts/build-jesus-speech.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "dev": "next dev",
+    "build": "npm run data && next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5"
+  }
+}
