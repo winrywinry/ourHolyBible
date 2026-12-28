@@ -42,6 +42,8 @@ npm start
 
 브라우저에서 `http://localhost:3000`을 연 뒤, 홈 화면에 추가하거나 설치하면 오프라인에서도 읽을 수 있습니다.
 
+GitHub Pages 배포 주소는 `https://winrywinry.github.io/ourHolyBible/`입니다. `main`에 푸시되면 GitHub Actions가 정적 파일로 빌드해 올립니다.
+
 본문 출처와 대조 기록은 `data/NOTICE.md`에 있습니다.
 
 # Progress
@@ -61,6 +63,7 @@ npm start
 - 예수님 말씀은 `#6d1d16`으로 표시합니다. 사복음서, 사도행전, 고린도전서, 고린도후서, 요한계시록에 적용했습니다. 말씀 안의 이름과 지명 글꼴은 그대로 유지합니다.
 - 정보 창에 `이 앱은 Grok 4.7이 개발했습니다.`를 기록했습니다.
 - GitHub 저장소 `https://github.com/winrywinry/ourHolyBible.git`을 `origin`으로 연결했습니다.
+- GitHub Pages로 배포할 수 있게 정적 내보내기와 GitHub Actions를 추가했습니다.
 
 ## 남은 일
 - 하나님 말씀 색 구분

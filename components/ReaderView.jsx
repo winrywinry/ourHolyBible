@@ -5,6 +5,7 @@ import Link from 'next/link'
 import ChapterScrubber from '@/components/ChapterScrubber'
 import FontSizeGesture from '@/components/FontSizeGesture'
 import ReaderTools from '@/components/ReaderTools'
+import { withBasePath } from '@/lib/paths'
 import { saveLastRead } from '@/lib/storage'
 
 let biblePromise = null
@@ -13,21 +14,21 @@ let jesusPromise = null
 
 function loadBible() {
   if (!biblePromise) {
-    biblePromise = fetch('/bible/krv.json').then((response) => response.json())
+    biblePromise = fetch(withBasePath('/bible/krv.json')).then((response) => response.json())
   }
   return biblePromise
 }
 
 function loadNames() {
   if (!namesPromise) {
-    namesPromise = fetch('/bible/krv-names.json').then((response) => response.json())
+    namesPromise = fetch(withBasePath('/bible/krv-names.json')).then((response) => response.json())
   }
   return namesPromise
 }
 
 function loadJesus() {
   if (!jesusPromise) {
-    jesusPromise = fetch('/bible/krv-jesus.json').then((response) => response.json())
+    jesusPromise = fetch(withBasePath('/bible/krv-jesus.json')).then((response) => response.json())
   }
   return jesusPromise
 }
@@ -202,7 +203,7 @@ export default function ReaderView({
         chapterMarks(jesusMarks, book.id, nextChapter),
       ),
     )
-    window.history.replaceState(null, '', `/read/${book.id}/${nextChapter}`)
+    window.history.replaceState(null, '', withBasePath(`/read/${book.id}/${nextChapter}/`))
     saveLastRead({ bookId: book.id, chapter: nextChapter })
     window.scrollTo(0, 0)
   }
@@ -213,7 +214,7 @@ export default function ReaderView({
       jumpTo(target.chapter)
       return
     }
-    window.location.href = `/read/${target.bookId}/${target.chapter}`
+    window.location.href = withBasePath(`/read/${target.bookId}/${target.chapter}/`)
   }
 
   return (
