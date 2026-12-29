@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from 'react'
 
-const MIN_LABEL_GAP = 36
+const MIN_LABEL_GAP = 20
 
 function chapterFromX(clientX, rect, chapterCount) {
   const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width))

@@ -328,8 +328,9 @@ body.is-reader-resizing {
   border: 1px solid var(--line);
   background: var(--paper);
   border-radius: 999px;
-  padding: 5px 10px;
+  padding: 4px 9px;
   color: var(--accent);
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -375,6 +376,27 @@ body.is-reader-resizing {
 .attribution {
   margin-top: 28px;
   font-size: 0.85rem;
+  text-align: center;
+}
+
+.chapter-end-next {
+  display: block;
+  width: min(100%, 280px);
+  margin: 20px auto 0;
+  padding: 14px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--accent);
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.chapter-end-next + .attribution {
+  margin-top: 20px;
 }
 
 .search-form {
