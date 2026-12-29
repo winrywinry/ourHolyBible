@@ -4,7 +4,15 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import ChapterScrubber from '@/components/ChapterScrubber'
 import FontSizeGesture from '@/components/FontSizeGesture'
+import HighlightBar from '@/components/HighlightBar'
 import ReaderTools from '@/components/ReaderTools'
+import {
+  addHighlight,
+  deleteHighlightsOverlapping,
+  highlightColorValue,
+  highlightLabel,
+  loadChapterHighlights,
+} from '@/lib/highlights'
 import { withBasePath } from '@/lib/paths'
 import { saveLastRead } from '@/lib/storage'
 
@@ -55,6 +63,38 @@ function spanContains(spans, start, end) {
   return spans?.some(([spanStart, spanEnd]) => start >= spanStart && end <= spanEnd)
 }
 
+function verseHighlights(highlights, verseNumber) {
+  return highlights.filter(
+    (highlight) => highlight.startVerse <= verseNumber && verseNumber <= highlight.endVerse,
+  )
+}
+
+function verseEndHighlights(highlights, verseNumber) {
+  return highlights.filter((highlight) => highlight.endVerse === verseNumber)
+}
+
+function selectionHasHighlight(highlights, selection) {
+  if (!selection) return false
+  return highlights.some(
+    (highlight) => highlight.startVerse <= selection.end && selection.start <= highlight.endVerse,
+  )
+}
+
+function HighlightedText({ highlights, children }) {
+  return highlights.reduceRight(
+    (child, highlight) => (
+      <span
+        key={highlight.id}
+        className="verse-highlight"
+        style={{ backgroundColor: `color-mix(in srgb, ${highlightColorValue(highlight.color)} 20%, transparent)` }}
+      >
+        {child}
+      </span>
+    ),
+    children,
+  )
+}
+
 function MarkedText({ text, names, jesus }) {
   if (!names?.length && !jesus?.length) return text
 
@@ -88,7 +128,7 @@ function MarkedText({ text, names, jesus }) {
 }
 
 function textFromFragment(fragment) {
-  fragment.querySelectorAll('sup').forEach((node) => node.remove())
+  fragment.querySelectorAll('sup, .highlight-tag').forEach((node) => node.remove())
   const holder = document.createElement('div')
   holder.appendChild(fragment)
   return holder.textContent.replace(/\s+/g, ' ').trim()
@@ -149,7 +189,11 @@ export default function ReaderView({
 }) {
   const [chapter, setChapter] = useState(initialChapter)
   const [verses, setVerses] = useState(initialVerses)
+  const [highlights, setHighlights] = useState([])
+  const [anchorVerse, setAnchorVerse] = useState(null)
+  const [selection, setSelection] = useState(null)
   const jumpIdRef = useRef(0)
+  const pointerRef = useRef({ x: 0, y: 0, moved: false })
 
   useEffect(() => {
     loadBible().catch(() => {})
@@ -179,6 +223,22 @@ export default function ReaderView({
     setVerses(initialVerses)
   }, [initialChapter, initialVerses])
 
+  useEffect(() => {
+    let cancelled = false
+    setAnchorVerse(null)
+    setSelection(null)
+    loadChapterHighlights(book.id, chapter)
+      .then((items) => {
+        if (!cancelled) setHighlights(items)
+      })
+      .catch(() => {
+        if (!cancelled) setHighlights([])
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [book.id, chapter])
+
   const prev = useMemo(
     () => adjacentChapter(book, chapter, -1, prevBook),
     [book, chapter, prevBook],
@@ -206,6 +266,72 @@ export default function ReaderView({
     window.history.replaceState(null, '', withBasePath(`/read/${book.id}/${nextChapter}/`))
     saveLastRead({ bookId: book.id, chapter: nextChapter })
     window.scrollTo(0, 0)
+  }
+
+  function clearSelection() {
+    setAnchorVerse(null)
+    setSelection(null)
+  }
+
+  function onVersePointerDown(event) {
+    pointerRef.current = { x: event.clientX, y: event.clientY, moved: false }
+  }
+
+  function onVersePointerMove(event) {
+    const dx = event.clientX - pointerRef.current.x
+    const dy = event.clientY - pointerRef.current.y
+    if (Math.hypot(dx, dy) > 8) pointerRef.current.moved = true
+  }
+
+  function onVerseTap(verseNumber) {
+    if (pointerRef.current.moved) return
+    const currentSelection = window.getSelection()
+    if (currentSelection && !currentSelection.isCollapsed) return
+
+    if (selection && verseNumber >= selection.start && verseNumber <= selection.end) {
+      clearSelection()
+      return
+    }
+
+    if (anchorVerse == null) {
+      setAnchorVerse(verseNumber)
+      setSelection({ start: verseNumber, end: verseNumber })
+      return
+    }
+
+    setSelection({
+      start: Math.min(anchorVerse, verseNumber),
+      end: Math.max(anchorVerse, verseNumber),
+    })
+  }
+
+  async function refreshHighlights() {
+    setHighlights(await loadChapterHighlights(book.id, chapter))
+  }
+
+  async function applyHighlight(color) {
+    if (!selection) return
+    await addHighlight({
+      bookId: book.id,
+      chapter,
+      startVerse: selection.start,
+      endVerse: selection.end,
+      color,
+    })
+    await refreshHighlights()
+    clearSelection()
+  }
+
+  async function removeSelectedHighlights() {
+    if (!selection) return
+    await deleteHighlightsOverlapping({
+      bookId: book.id,
+      chapter,
+      startVerse: selection.start,
+      endVerse: selection.end,
+    })
+    await refreshHighlights()
+    clearSelection()
   }
 
   function goAdjacent(target) {
@@ -244,21 +370,56 @@ export default function ReaderView({
       </header>
 
       <article className="chapter-body">
-        {verses.map((verse) => (
-          <p key={verse.verse} className="verse">
-            <sup className="verse-number">{verse.verse}</sup>
-            <MarkedText text={verse.text} names={verse.names} jesus={verse.jesus} />
-          </p>
-        ))}
+        {verses.map((verse) => {
+          const covering = verseHighlights(highlights, verse.verse)
+          const ending = verseEndHighlights(highlights, verse.verse)
+          const selected = Boolean(
+            selection && verse.verse >= selection.start && verse.verse <= selection.end,
+          )
+          return (
+            <p
+              key={verse.verse}
+              className={`verse${selected ? ' is-selected' : ''}`}
+              onPointerDown={onVersePointerDown}
+              onPointerMove={onVersePointerMove}
+              onClick={() => onVerseTap(verse.verse)}
+            >
+              <sup className="verse-number">{verse.verse}</sup>
+              <HighlightedText highlights={covering}>
+                <MarkedText text={verse.text} names={verse.names} jesus={verse.jesus} />
+              </HighlightedText>
+              {ending.map((highlight) => (
+                <span
+                  key={highlight.id}
+                  className={`highlight-tag${highlight.startVerse === highlight.endVerse ? ' is-single' : ''}`}
+                  style={{
+                    backgroundColor: `color-mix(in srgb, ${highlightColorValue(highlight.color)} 55%, transparent)`,
+                  }}
+                >
+                  {highlightLabel(highlight)}
+                </span>
+              ))}
+            </p>
+          )
+        })}
         <p className="attribution">{attribution}</p>
       </article>
 
       <div className="reader-bottom">
-        <ChapterScrubber
-          chapter={chapter}
-          chapterCount={book.chapterCount}
-          onJump={jumpTo}
-        />
+        {selection ? (
+          <HighlightBar
+            canDelete={selectionHasHighlight(highlights, selection)}
+            onPick={applyHighlight}
+            onDelete={removeSelectedHighlights}
+            onCancel={clearSelection}
+          />
+        ) : (
+          <ChapterScrubber
+            chapter={chapter}
+            chapterCount={book.chapterCount}
+            onJump={jumpTo}
+          />
+        )}
       </div>
     </main>
   )

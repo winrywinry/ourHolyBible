@@ -346,6 +346,41 @@ body.is-reader-resizing {
   margin: 0 0 0.55em;
   font-size: var(--reader-size);
   line-height: 1.75;
+  border-radius: 6px;
+}
+
+.verse.is-selected {
+  background: color-mix(in srgb, var(--accent-soft) 80%, white);
+}
+
+.verse-highlight {
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.highlight-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.55em;
+  height: 1.55em;
+  margin-left: 0.4em;
+  padding: 0 0.42em;
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 0.68em;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: 0.12em;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.highlight-tag.is-single {
+  width: 1.55em;
+  padding: 0;
 }
 
 .verse sup {
@@ -418,6 +453,55 @@ body.is-reader-resizing {
 .search-book h2 {
   margin: 0;
   font-size: 1.1rem;
+}
+
+.highlight-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 14px 10px;
+}
+
+.highlight-colors {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.highlight-swatch {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 50%;
+}
+
+.highlight-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.highlight-actions button,
+.highlight-backup-actions button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 5px 10px;
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.highlight-actions button:disabled {
+  opacity: 0.4;
+}
+
+.highlight-backup-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
 }
 
 .chapter-scrubber {

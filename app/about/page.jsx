@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import HighlightBackup from '@/components/HighlightBackup'
 import { getBible, getBibleMeta } from '@/lib/bible'
 
 export default async function AboutPage() {
@@ -29,6 +30,8 @@ export default async function AboutPage() {
         </p>
         <p>이 앱은 Grok 4.7이 개발했습니다.</p>
       </section>
+
+      <HighlightBackup />
     </main>
   )
 }
