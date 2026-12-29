@@ -399,6 +399,9 @@ export default function ReaderView({
                   {highlightLabel(highlight)}
                 </span>
               ))}
+            </p>
+          )
+        })}
         {next ? (
           <button
             type="button"
