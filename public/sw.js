@@ -1,4 +1,4 @@
-const CACHE = 'ohb-next-v40'
+const CACHE = 'ohb-next-v41'
 const BASE = self.location.pathname.replace(/\/sw\.js$/, '')
 
 function withBase(path) {

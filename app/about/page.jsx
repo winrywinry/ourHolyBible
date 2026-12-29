@@ -27,7 +27,20 @@ export default async function AboutPage() {
         <p>
           예수님 말씀은 붉은색으로 표시합니다. 사복음서와 사도행전, 고린도전서, 고린도후서, 요한계시록의 말씀 범위를 공개된 KJV red-letter 자료를 개역한글 본문에 맞춰 두었습니다.
         </p>
-        <p>이 앱은 Grok 4.7이 개발했습니다.</p>
+        <p>개발자: suyeon</p>
+        <p>
+          이메일:{' '}
+          <a className="text-link" href="mailto:rai007@naver.com">
+            rai007@naver.com
+          </a>
+        </p>
+        <p>
+          사이트:{' '}
+          <a className="text-link" href="http://suyeon.site">
+            suyeon.site
+          </a>
+        </p>
+        <p>Tool: Grok 4.7</p>
       </section>
     </main>
   )

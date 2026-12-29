@@ -250,6 +250,15 @@ export default function ReaderView({
             <MarkedText text={verse.text} names={verse.names} jesus={verse.jesus} />
           </p>
         ))}
+        {next ? (
+          <button
+            type="button"
+            className="chapter-end-next"
+            onClick={() => goAdjacent(next)}
+          >
+            다음 장 읽기
+          </button>
+        ) : null}
         <p className="attribution">{attribution}</p>
       </article>
 
