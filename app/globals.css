@@ -422,7 +422,7 @@ body.is-reader-resizing {
 
 .chapter-scrubber {
   position: relative;
-  padding: 12px 32px 2px;
+  padding: 8px 32px 4px;
 }
 
 .chapter-index {
