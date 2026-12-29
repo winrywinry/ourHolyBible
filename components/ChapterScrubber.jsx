@@ -1,22 +1,34 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+
+const MIN_LABEL_GAP = 36
 
 function chapterFromX(clientX, rect, chapterCount) {
   const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width))
   return Math.min(chapterCount, Math.max(1, Math.round(ratio * (chapterCount - 1)) + 1))
 }
 
-function indexLabels(chapterCount) {
-  if (chapterCount <= 30) {
-    return Array.from({ length: chapterCount }, (_, index) => index + 1)
+function indexLabels(chapterCount, trackWidth) {
+  if (chapterCount <= 1) return [1]
+
+  const all = Array.from({ length: chapterCount }, (_, index) => index + 1)
+  if (trackWidth <= 0) return all
+
+  const maxLabels = Math.max(2, Math.floor(trackWidth / MIN_LABEL_GAP) + 1)
+  if (chapterCount <= maxLabels) return all
+
+  for (let step = 2; step < chapterCount; step += 1) {
+    const labels = [1]
+    for (let chapter = 1 + step; chapter < chapterCount; chapter += step) labels.push(chapter)
+    if (labels[labels.length - 1] !== chapterCount) {
+      if (chapterCount - labels[labels.length - 1] < step && labels.length > 1) labels.pop()
+      labels.push(chapterCount)
+    }
+    if (labels.length <= maxLabels) return labels
   }
 
-  const step = chapterCount > 80 ? 10 : 5
-  const labels = [1]
-  for (let chapter = step; chapter < chapterCount; chapter += step) labels.push(chapter)
-  if (labels[labels.length - 1] !== chapterCount) labels.push(chapterCount)
-  return labels
+  return [1, chapterCount]
 }
 
 export default function ChapterScrubber({ chapter, chapterCount, onJump }) {
@@ -25,7 +37,22 @@ export default function ChapterScrubber({ chapter, chapterCount, onJump }) {
   const draftRef = useRef(chapter)
   const [dragging, setDragging] = useState(false)
   const [draft, setDraft] = useState(chapter)
-  const labels = indexLabels(chapterCount)
+  const [trackWidth, setTrackWidth] = useState(0)
+  const labels = indexLabels(chapterCount, trackWidth)
+
+  useLayoutEffect(() => {
+    const track = trackRef.current
+    if (!track) return undefined
+
+    function updateWidth() {
+      setTrackWidth(track.getBoundingClientRect().width)
+    }
+
+    updateWidth()
+    const observer = new ResizeObserver(updateWidth)
+    observer.observe(track)
+    return () => observer.disconnect()
+  }, [])
 
   function previewFromEvent(event) {
     const rect = trackRef.current.getBoundingClientRect()
