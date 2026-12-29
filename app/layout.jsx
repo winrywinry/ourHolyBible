@@ -1,5 +1,15 @@
+import { Nanum_Myeongjo } from 'next/font/google'
+import PreventPullRefresh from '@/components/PreventPullRefresh'
 import RegisterSW from '@/components/RegisterSW'
 import './globals.css'
+
+const myeongjo = Nanum_Myeongjo({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-myeongjo',
+  display: 'swap',
+  adjustFontFallback: false,
+})
 
 export const metadata = {
   title: 'ourHolyBible',
@@ -25,9 +35,10 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ko">
+    <html lang="ko" className={myeongjo.variable}>
       <body>
         <RegisterSW />
+        <PreventPullRefresh />
         <div className="app-shell">{children}</div>
       </body>
     </html>

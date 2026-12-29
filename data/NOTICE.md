@@ -30,6 +30,14 @@
 
 `세째`, `네째`, `한곳으로`, `땅위`, `물 가으로`처럼 개역한글 표기가 유지되어 있습니다.
 
+## 본문 글꼴
+
+읽기 본문은 명조입니다. Mac에서는 시스템 글꼴 AppleMyungjo를 쓰고, 그 글꼴이 없는 기기에서는 앱에 넣은 Nanum Myeongjo를 씁니다.
+
+- 글꼴: Nanum Myeongjo
+- 저작권: Copyright (c) 2010 NHN Corporation
+- 라이선스: SIL Open Font License 1.1 (`public/fonts/NanumMyeongjo-OFL.txt`)
+
 ## 이름·지명 표시
 
 읽기 화면의 기본 본문은 명조이고, 사람 이름과 지명은 고딕으로 살짝 굵게 구분합니다. 본문 문구는 바꾸지 않고, 표시 위치만 따로 저장합니다.
