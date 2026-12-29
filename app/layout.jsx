@@ -12,12 +12,12 @@ const myeongjo = Nanum_Myeongjo({
 })
 
 export const metadata = {
-  title: 'ourHolyBible',
+  title: '우리성경',
   description: '오프라인에서 읽는 개역한글 성경',
-  applicationName: 'ourHolyBible',
+  applicationName: '우리성경',
   appleWebApp: {
     capable: true,
-    title: '성경',
+    title: '우리성경',
     statusBarStyle: 'default',
   },
   icons: {

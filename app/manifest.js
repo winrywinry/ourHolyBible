@@ -4,8 +4,8 @@ export const dynamic = 'force-static'
 
 export default function manifest() {
   return {
-    name: 'ourHolyBible',
-    short_name: '성경',
+    name: '우리성경',
+    short_name: '우리성경',
     description: '오프라인에서 읽는 개역한글 성경',
     lang: 'ko',
     start_url: `${basePath}/`,
